@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatem Mohammed — Cultural Policy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3eee4;
+    --bg-warm: #ebe3d4;
+    --ink: #1a1f2e;
+    --ink-soft: #3a4154;
+    --accent: #2d4a6b;
+    --accent-deep: #1e3550;
+    --gold: #b8965a;
+    --gold-soft: #d4b87f;
+    --rule: #c8bda8;
+    --paper: #faf6ec;
+    --shadow: rgba(26, 31, 46, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184, 150, 90, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(45, 74, 107, 0.05) 0%, transparent 40%);
+  }
+
+  body.lang-en { font-family: 'Inter', sans-serif; direction: ltr; }
+  body.lang-ar { font-family: 'Tajawal', sans-serif; direction: rtl; }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  .container { position: relative; z-index: 2; }
+
+  /* TOTAL Language separation */
+  body.lang-en #content-ar { display: none !important; }
+  body.lang-ar #content-en { display: none !important; }
+
+  /* English typography */
+  body.lang-en .hero h1,
+  body.lang-en .section-title,
+  body.lang-en .about-title,
+  body.lang-en .project-title,
+  body.lang-en .quote,
+  body.lang-en .contact-title,
+  body.lang-en .pillar-content h4,
+  body.lang-en .asir-title,
+  body.lang-en .stat-number,
+  body.lang-en .approach-title,
+  body.lang-en .approach-pillar-title,
+  body.lang-en .object-name,
+  body.lang-en .lab-stage-content h5 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Arabic typography */
+  body.lang-ar .hero h1,
+  body.lang-ar .section-title,
+  body.lang-ar .about-title,
+  body.lang-ar .project-title,
+  body.lang-ar .quote,
+  body.lang-ar .contact-title,
+  body.lang-ar .pillar-content h4,
+  body.lang-ar .asir-title,
+  body.lang-ar .stat-number,
+  body.lang-ar .approach-title,
+  body.lang-ar .approach-pillar-title,
+  body.lang-ar .object-name,
+  body.lang-ar .lab-stage-content h5 {
+    font-family: 'Amiri', serif;
+  }
+
+  body.lang-en em { font-style: italic; }
+
+  /* ===== LANGUAGE TOGGLE ===== */
+  .lang-toggle {
+    position: fixed;
+    top: 80px;
+    z-index: 99;
+    display: flex;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    overflow: hidden;
+    box-shadow: 3px 3px 0 var(--gold);
+  }
+  body.lang-en .lang-toggle { right: 20px; }
+  body.lang-ar .lang-toggle { left: 20px; }
+
+  .lang-btn {
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .lang-btn:hover:not(.active) { background: var(--ink-soft); }
+
+  /* ===== NAVIGATION ===== */
+  .nav {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    background: rgba(243, 238, 228, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--rule);
+    transition: transform 0.3s ease;
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-brand {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+  body.lang-en .nav-brand { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  body.lang-ar .nav-brand { font-family: 'Amiri', serif; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; right: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 40px 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    top: 120px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  body.lang-en .hero-decoration { left: 40px; }
+  body.lang-ar .hero-decoration { right: 40px; }
+
+  .hero-decoration::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .hero-text { animation: fadeUp 1s ease-out; }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  body.lang-ar .hero-eyebrow { font-family: 'Amiri', serif; font-style: normal; }
+  .hero-eyebrow::before { content: '— '; }
+
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 84px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  body.lang-en .hero h1 { font-weight: 600; letter-spacing: -2px; }
+
+  .hero h1 .highlight {
+    display: inline-block;
+    position: relative;
+    color: var(--accent-deep);
+  }
+  body.lang-en .hero h1 .highlight { font-style: italic; }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 8px; right: 0; left: 0;
+    height: 8px;
+    background: var(--gold-soft);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .hero-subtitle {
+    font-size: 19px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 540px;
+  }
+  body.lang-en .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .hero-meta-label {
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 2px;
+  }
+  body.lang-ar .hero-meta-label { font-family: 'Tajawal', sans-serif; text-transform: none; }
+
+  .hero-meta-value {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-visual {
+    position: relative;
+    height: 520px;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+
+  .hero-card {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    box-shadow: 0 30px 60px var(--shadow), 0 4px 12px rgba(0,0,0,0.04);
+    padding: 32px;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-card:hover { transform: translateY(-4px) rotate(0deg) !important; }
+
+  body.lang-en .hero-card-1 { top: 0; right: 0; transform: rotate(-3deg); }
+  body.lang-en .hero-card-2 { top: 80px; right: 180px; transform: rotate(4deg); background: var(--bg-warm); }
+  body.lang-en .hero-card-3 { bottom: 40px; right: 40px; transform: rotate(-2deg); }
+
+  body.lang-ar .hero-card-1 { top: 0; left: 0; transform: rotate(3deg); }
+  body.lang-ar .hero-card-2 { top: 80px; left: 180px; transform: rotate(-4deg); background: var(--bg-warm); }
+  body.lang-ar .hero-card-3 { bottom: 40px; left: 40px; transform: rotate(2deg); }
+
+  .hero-card-1 { width: 320px; z-index: 3; }
+  .hero-card-2 { width: 280px; z-index: 2; }
+  .hero-card-3 { width: 300px; z-index: 1; }
+
+  .card-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .card-title-main {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  body.lang-en .card-title-main { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; }
+  body.lang-ar .card-title-main { font-family: 'Amiri', serif; }
+
+  .card-title-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  body.lang-ar .card-title-sub { font-style: normal; }
+
+  /* ===== SECTION GENERAL ===== */
+  section {
+    padding: 100px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-header {
+    margin-bottom: 64px;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  body.lang-en .section-title { font-weight: 600; font-style: italic; }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 16px;
+    min-width: 40px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    max-width: none;
+    padding: 100px 40px;
+  }
+  .about-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  body.lang-ar .about-label { font-family: 'Amiri', serif; font-style: normal; }
+
+  .about-title {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  body.lang-en .about-title { font-weight: 600; font-style: italic; }
+
+  .about-body p {
+    font-size: 17px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  body.lang-en .about-body p { font-family: 'Inter', sans-serif; line-height: 1.85; font-weight: 400; }
+
+  .about-body p:first-child::first-letter {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-top: 4px;
+  }
+  body.lang-ar .about-body p:first-child::first-letter {
+    font-family: 'Amiri', serif;
+    float: right;
+    margin-left: 8px;
+  }
+  body.lang-en .about-body p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    float: left;
+    margin-right: 8px;
+  }
+
+  .about-body strong {
+    color: var(--ink);
+    background: linear-gradient(transparent 65%, rgba(184, 150, 90, 0.3) 65%);
+    padding: 0 2px;
+  }
+  body.lang-en .about-body em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .skills-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .skill-tag {
+    padding: 14px 20px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* ===== APPROACH ===== */
+  .approach {
+    background: var(--accent-deep);
+    color: var(--paper);
+    max-width: none;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .approach::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(184, 150, 90, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(184, 150, 90, 0.08) 0%, transparent 40%);
+  }
+  .approach-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .approach-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-soft);
+    font-size: 18px;
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  body.lang-ar .approach-eyebrow { font-family: 'Amiri', serif; font-style: normal; }
+
+  .approach-title {
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 40px;
+    text-align: center;
+    letter-spacing: -0.5px;
+  }
+  body.lang-en .approach-title { font-weight: 600; font-style: italic; }
+
+  .approach-title .accent { color: var(--gold-soft); }
+
+  .approach-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--gold-soft);
+    margin: 0 auto 48px;
+    position: relative;
+  }
+  .approach-divider::before {
+    content: '◆';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-deep);
+    padding: 0 12px;
+    color: var(--gold-soft);
+    font-size: 14px;
+  }
+
+  .approach-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 56px;
+  }
+  .approach-text p {
+    font-size: 18px;
+    line-height: 1.95;
+    color: rgba(250, 246, 236, 0.88);
+    margin-bottom: 20px;
+  }
+  body.lang-en .approach-text p { line-height: 1.85; }
+
+  .approach-text strong {
+    color: var(--gold-soft);
+    font-weight: 600;
+  }
+  .approach-text em {
+    font-style: italic;
+    color: var(--paper);
+  }
+
+  .approach-pillars {
+    display: grid;
+    gap: 24px;
+  }
+  .approach-pillar {
+    padding: 24px 28px;
+    background: rgba(250, 246, 236, 0.04);
+    border-left: 3px solid var(--gold);
+    transition: all 0.3s;
+  }
+  body.lang-ar .approach-pillar {
+    border-left: none;
+    border-right: 3px solid var(--gold);
+  }
+  .approach-pillar:hover {
+    background: rgba(250, 246, 236, 0.07);
+    transform: translateX(-4px);
+  }
+  body.lang-ar .approach-pillar:hover { transform: translateX(4px); }
+
+  .approach-pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-soft);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  body.lang-ar .approach-pillar-num { font-family: 'Tajawal', sans-serif; font-style: normal; text-transform: none; }
+
+  .approach-pillar-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 6px;
+  }
+  body.lang-en .approach-pillar-title { font-weight: 600; font-style: italic; font-size: 22px; }
+
+  .approach-pillar-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(250, 246, 236, 0.75);
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects { padding: 120px 40px; }
+  .projects-grid { display: grid; gap: 80px; }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: stretch;
+    padding: 40px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    position: relative;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .project.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .project:hover { box-shadow: 0 20px 50px var(--shadow); }
+
+  .project:nth-child(even) { grid-template-columns: 1.2fr 1fr; }
+  .project:nth-child(even) .project-info { order: 2; }
+  .project:nth-child(even) .project-visual { order: 1; }
+
+  .project-marker {
+    position: absolute;
+    top: -1px;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 6px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  body.lang-en .project-marker { right: 40px; }
+  body.lang-ar .project-marker { left: 40px; }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .project-tag {
+    padding: 6px 14px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  body.lang-en .project-tag { font-family: 'Inter', sans-serif; text-transform: uppercase; }
+
+  .project-title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  body.lang-en .project-title { font-weight: 600; font-style: italic; }
+
+  .project-subtitle {
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 1px;
+  }
+  body.lang-ar .project-subtitle { font-family: 'Tajawal', sans-serif; font-style: normal; color: var(--ink-soft); font-size: 14px; }
+
+  .project-description {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  body.lang-en .project-description { line-height: 1.75; }
+  .project-description em { font-style: italic; color: var(--accent); }
+  .project-description strong { color: var(--ink); font-weight: 600; }
+
+  .project-pillars {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--rule);
+  }
+  .pillar {
+    display: flex;
+    gap: 16px;
+    align-items: start;
+  }
+  .pillar-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--accent);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pillar-content h4 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  body.lang-en .pillar-content h4 { font-style: italic; font-weight: 600; }
+  .pillar-content p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* Achievement badge */
+  .achievement {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(to right, rgba(184, 150, 90, 0.12), rgba(184, 150, 90, 0.04));
+    border-left: 3px solid var(--gold);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  body.lang-ar .achievement { border-left: none; border-right: 3px solid var(--gold); }
+  .achievement-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    display: block;
+  }
+  body.lang-ar .achievement-label { font-family: 'Tajawal', sans-serif; font-style: normal; text-transform: none; }
+  .achievement strong { color: var(--accent-deep); font-weight: 700; }
+
+  /* Project Visual */
+  .project-visual {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .visual-frame {
+    position: relative;
+    width: 100%; height: 100%;
+    min-height: 460px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .visual-frame::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid var(--gold-soft);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* === Asir Visual: Concentric rings === */
+  .asir-visual {
+    position: relative;
+    width: 100%; height: 100%;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .asir-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--accent-deep);
+  }
+  body.lang-en .asir-title { font-style: italic; font-weight: 600; }
+
+  .asir-rings {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    padding-top: 14px;
+  }
+  body.lang-ar .ring { font-family: 'Amiri', serif; }
+  body.lang-en .ring { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; }
+
+  .ring-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.2;
+  }
+  .ring-label strong {
+    font-weight: 700;
+  }
+  .ring-label small {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.75;
+    letter-spacing: 1px;
+    font-style: normal;
+  }
+  body.lang-ar .ring-label small { font-family: 'Tajawal', sans-serif; }
+  body.lang-en .ring-label small { font-family: 'Inter', sans-serif; text-transform: uppercase; }
+
+  /* Outer ring — Global */
+  .ring-outer {
+    inset: 0;
+    background: rgba(45, 74, 107, 0.06);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-size: 16px;
+  }
+  /* Middle ring — National */
+  .ring-middle {
+    inset: 18%;
+    background: rgba(184, 150, 90, 0.18);
+    border: 1.5px solid var(--gold);
+    color: var(--ink);
+    font-size: 15px;
+  }
+  /* Inner ring — Local (filled) */
+  .ring-inner {
+    inset: 36%;
+    background: var(--accent-deep);
+    color: var(--paper);
+    font-size: 14px;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .ring:hover { transform: scale(1.02); }
+  .ring-outer:hover { background: rgba(45, 74, 107, 0.12); }
+  .ring-middle:hover { background: rgba(184, 150, 90, 0.28); }
+  .ring-inner:hover { background: var(--accent); }
+
+  /* === Lab Visual === */
+  .lab-visual {
+    width: 100%; height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lab-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .lab-stage:hover {
+    border-color: var(--accent);
+    transform: translateX(-4px);
+  }
+  body.lang-ar .lab-stage:hover { transform: translateX(4px); }
+
+  .lab-stage-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .lab-stage:nth-child(odd) .lab-stage-num {
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .lab-stage-content h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  body.lang-en .lab-stage-content h5 { font-weight: 600; font-style: italic; font-size: 16px; }
+
+  .lab-stage-content span {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.5px;
+    font-style: italic;
+  }
+  body.lang-ar .lab-stage-content span { font-style: normal; }
+
+  /* === Objects Visual === */
+  .objects-visual {
+    width: 100%; height: 100%;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .object-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .object-card:hover {
+    background: var(--accent-deep);
+    color: var(--paper);
+    border-color: var(--accent-deep);
+    transform: translateY(-4px);
+  }
+  .object-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .object-card:hover .object-symbol { color: var(--gold-soft); }
+
+  .object-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  body.lang-en .object-name { font-style: italic; font-weight: 600; }
+
+  .object-becomes {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin: 4px 0;
+    text-transform: uppercase;
+  }
+  body.lang-ar .object-becomes { font-family: 'Tajawal', sans-serif; }
+  .object-card:hover .object-becomes { color: var(--gold-soft); }
+
+  .object-music {
+    font-size: 12px;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: var(--ink);
+    color: var(--paper);
+    max-width: none;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 50%, rgba(184, 150, 90, 0.15) 0%, transparent 50%);
+  }
+  .stats-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .stat {
+    text-align: center;
+    padding: 0 20px;
+  }
+  body.lang-en .stat { border-left: 1px solid rgba(250, 246, 236, 0.15); }
+  body.lang-ar .stat { border-right: 1px solid rgba(250, 246, 236, 0.15); }
+  body.lang-en .stat:first-child { border-left: none; }
+  body.lang-ar .stat:first-child { border-right: none; }
+
+  .stat-number {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  body.lang-en .stat-number { font-style: italic; font-weight: 600; }
+
+  .stat-label {
+    font-size: 14px;
+    color: rgba(250, 246, 236, 0.85);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .stat-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(250, 246, 236, 0.5);
+  }
+  body.lang-ar .stat-sub { font-family: 'Tajawal', sans-serif; font-style: normal; }
+
+  /* ===== PHILOSOPHY ===== */
+  .philosophy {
+    padding: 120px 40px;
+    text-align: center;
+  }
+  .quote {
+    max-width: 900px;
+    margin: 0 auto;
+    font-style: italic;
+    font-size: clamp(26px, 3.5vw, 40px);
+    line-height: 1.5;
+    color: var(--ink);
+    position: relative;
+    padding: 0 60px;
+    font-weight: 400;
+  }
+  body.lang-ar .quote { font-style: normal; }
+  .quote::before, .quote::after {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    color: var(--gold);
+    opacity: 0.25;
+    position: absolute;
+    line-height: 1;
+  }
+  body.lang-en .quote::before { content: '"'; top: -20px; left: 0; }
+  body.lang-en .quote::after { content: '"'; bottom: -60px; right: 0; }
+  body.lang-ar .quote::before { content: '"'; top: -20px; right: 0; }
+  body.lang-ar .quote::after { content: '"'; bottom: -60px; left: 0; }
+
+  .quote-author {
+    margin-top: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold);
+  }
+  body.lang-ar .quote-author { font-family: 'Amiri', serif; font-style: normal; }
+  .quote-author::before { content: '— '; }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    max-width: none;
+    padding: 120px 40px 80px;
+  }
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  body.lang-ar .contact-eyebrow { font-family: 'Amiri', serif; font-style: normal; }
+
+  .contact-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  body.lang-en .contact-title { font-weight: 600; font-style: italic; }
+
+  .contact-text {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.lang-en .contact-text { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 500; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .contact-card {
+    padding: 32px 32px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    transition: all 0.4s;
+    position: relative;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+  }
+  .contact-card::before, .contact-card::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    border: 1px solid var(--gold);
+  }
+  .contact-card::before { top: -1px; right: -1px; border-bottom: none; border-left: none; }
+  .contact-card::after { bottom: -1px; left: -1px; border-top: none; border-right: none; }
+  .contact-card:hover {
+    background: var(--paper);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px var(--shadow);
+  }
+  .contact-label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  body.lang-ar .contact-label { font-family: 'Tajawal', sans-serif; text-transform: none; }
+
+  .contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--accent-deep);
+    text-decoration: none;
+    direction: ltr;
+    display: block;
+    font-weight: 500;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    border-top: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  body.lang-ar .footer-text { font-family: 'Amiri', serif; font-style: normal; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+  }
+  .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 968px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 120px;
+    }
+    .hero-visual { height: 400px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .approach-body { grid-template-columns: 1fr; gap: 32px; }
+    .project, .project:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .project:nth-child(even) .project-info { order: 1; }
+    .project:nth-child(even) .project-visual { order: 2; }
+    .project-visual, .visual-frame { min-height: 400px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .stat {
+      border-left: none !important;
+      border-right: none !important;
+      padding: 20px;
+      border-bottom: 1px solid rgba(250, 246, 236, 0.15);
+    }
+    .nav-links { display: none; }
+    .section-title { font-size: 30px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .lang-toggle { top: 70px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 100px 20px 40px; }
+    section { padding: 60px 20px; }
+    .about, .stats, .contact, .approach { padding: 80px 20px; }
+    .quote { padding: 0 20px; font-size: 22px; }
+    .hero-card { width: 240px !important; padding: 24px; }
+    body.lang-en .hero-card-2 { right: 80px; }
+    body.lang-ar .hero-card-2 { left: 80px; }
+    .stats-inner { grid-template-columns: 1fr; }
+    .project { padding: 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand" id="nav-brand">Hatem Mohammed</div>
+    <ul class="nav-links" id="nav-links"></ul>
+  </div>
+</nav>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ar">ع</button>
+</div>
+
+
+<!-- ============================================================
+     ENGLISH CONTENT — completely independent
+     ============================================================ -->
+<div id="content-en" class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-decoration animate-shimmer"></div>
+    <div class="hero-text">
+      <div class="hero-eyebrow">A Portfolio in Cultural Policy &amp; Planning · 2026</div>
+      <h1>Culture Begins<br>in <span class="highlight">the Ordinary</span></h1>
+      <p class="hero-subtitle">
+        A practitioner's portfolio in cultural planning and the international
+        advancement of Saudi cultural identity—academic, artistic, and diplomatic.
+        The work proceeds from a single conviction: that the smallest, most
+        unremarked objects of daily life carry the densest cultural meaning,
+        and that recognising them is itself an act of policy.
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Discipline</div>
+          <div class="hero-meta-value">Cultural Planning</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Focus</div>
+          <div class="hero-meta-value">Identity · Heritage · Diplomacy</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Edition</div>
+          <div class="hero-meta-value">First · 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card hero-card-1">
+        <div class="card-number">№ 01</div>
+        <div class="card-title-main">Asir Strategy</div>
+        <div class="card-title-sub">A regional cultural plan</div>
+      </div>
+      <div class="hero-card hero-card-2">
+        <div class="card-number">№ 02</div>
+        <div class="card-title-main">The Crossing Lab</div>
+        <div class="card-title-sub">An immersive cultural laboratory</div>
+      </div>
+      <div class="hero-card hero-card-3">
+        <div class="card-number">№ 03</div>
+        <div class="card-title-main">Things as Instruments</div>
+        <div class="card-title-sub">UNESCO MONDIACULT 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about-en">
+    <div class="about-inner">
+      <div>
+        <div class="about-label">— About</div>
+        <h2 class="about-title">A Researcher at the<br>Crossing of Culture<br>&amp; Public Life</h2>
+        <div class="skills-grid">
+          <div class="skill-tag">Cultural Planning</div>
+          <div class="skill-tag">Cultural Diplomacy</div>
+          <div class="skill-tag">Identity Development</div>
+          <div class="skill-tag">Intangible Heritage</div>
+          <div class="skill-tag">Immersive Programmes</div>
+          <div class="skill-tag">Soft-Power Strategy</div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>
+          My work is concerned with the international advancement of Saudi
+          cultural identity across its full register—the <em>academic</em>, the
+          <em>artistic</em>, and the <em>diplomatic</em>. I do not approach culture
+          as a domain of preservation, but as a <strong>living, mobile asset</strong>:
+          something that can be designed, programmed, and translated into experiences
+          capable of carrying the country's voice into the world.
+        </p>
+        <p>
+          What anchors my method is a deliberate attention to <strong>the ordinary</strong>—
+          the small, unremarked objects and practices of everyday life that we
+          ordinarily dismiss because they sit too close to the eye. A metal mortar.
+          A tin that once held oil. A child's first encounter with a song on the
+          radio. These are not minor things; they are precisely where cultural
+          identity lives most intensely, and where the deepest international
+          stories remain to be told.
+        </p>
+        <p>
+          This portfolio gathers three interconnected projects through which I
+          have begun to translate this conviction into practice—at regional,
+          national, and international scales. Each project stands on its own
+          terms, and together they form a single trajectory of work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach" id="approach-en">
+    <div class="approach-inner">
+      <div class="approach-eyebrow">— A Theoretical Premise —</div>
+      <h2 class="approach-title">Culture Is <span class="accent">Ordinary</span></h2>
+      <div class="approach-divider"></div>
+
+      <div class="approach-body">
+        <div class="approach-text">
+          <p>
+            When we hear the word <em>culture</em>, we tend to think of grand
+            museums, rare manuscripts, or refined artistic expressions. But in
+            the south of Saudi Arabia, culture reveals itself in <em>quieter</em>
+            ways—through the rhythms of everyday life, through simplicity, and
+            through a sustained closeness to the land.
+          </p>
+          <p>
+            It lives in the clang of the metal <em>najr</em>—the brass mortar
+            struck on its hollow side. It lives in the echo of the iron used to
+            preserve dates. It lives in the sharp report of the <em>khanjar</em>,
+            the dagger struck against the body of an oil barrel. These are not
+            mere tools or customs; they are <strong>living testaments to a
+            community's bond with its environment</strong>—proof that even the
+            most ordinary objects can carry the weight of identity.
+          </p>
+          <p>
+            Recognising everyday culture as a legitimate form of identity aligns
+            with the broader vision of MONDIACULT: to expand cultural narratives
+            and honour the full spectrum of human expression—including those
+            rooted in the most familiar sounds of home.
+          </p>
+        </div>
+
+        <div class="approach-pillars">
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">Premise I</div>
+            <div class="approach-pillar-title">From Absence, Music</div>
+            <div class="approach-pillar-text">In the South, music has not always issued from instruments as we conventionally know them. It came from <em>absence</em>—from improvisation, from a dagger striking metal, from tools repurposed into voice.</div>
+          </div>
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">Premise II</div>
+            <div class="approach-pillar-title">The Ordinary as Soft Power</div>
+            <div class="approach-pillar-text">Treating everyday culture as legitimate identity opens a path to a soft cultural diplomacy that resonates with the world far more honestly than any monumental gesture ever could.</div>
+          </div>
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">Premise III</div>
+            <div class="approach-pillar-title">Listening Before Designing</div>
+            <div class="approach-pillar-text">A serious cultural project listens first to the smallest details of a place—and only then designs experiences that allow others to listen too: academically, artistically, diplomatically.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects-en">
+    <div class="section-header">
+      <div class="section-number">№ 01 — 03</div>
+      <div>
+        <div class="section-title">Three Projects in Practice</div>
+      </div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <article class="project">
+        <div class="project-marker">№ 01</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">Regional Cultural Strategy</span>
+            <span class="project-tag">UNESCO Pathway</span>
+            <span class="project-tag">Implementation in Progress</span>
+          </div>
+          <h3 class="project-title">A Strategy for Asir's<br>Arts &amp; Culture</h3>
+          <p class="project-subtitle">A three-tier vision: local, national, international</p>
+          <p class="project-description">
+            An investment-cultural vision that transforms the Asir region from
+            a custodian of inherited memory into a <strong>national laboratory of
+            creative production</strong>—exporting its working models to the rest
+            of the Kingdom and beyond. The strategy operates concurrently across
+            three integrated tiers, each drawing legitimacy from the one below
+            and feeding the one above.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">L</div>
+              <div class="pillar-content">
+                <h4>Local · Within the Region</h4>
+                <p>Reactivating Al-Muftaha Village as a permanent home for Asiri arts and exhibitions, and embedding regional culture within the educational system through applied workshops in schools and universities that cultivate rootedness and belonging in the next generation.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">N</div>
+              <div class="pillar-content">
+                <h4>National · Across the Kingdom</h4>
+                <p>Positioning Asir as a national creative laboratory whose models are exportable to other Saudi regions, and attracting content-makers and producers to film within the region—activating cultural and economic life and revealing Asir's natural and heritage beauty within national drama and the arts.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">G</div>
+              <div class="pillar-content">
+                <h4>Global · Cooperation with UNESCO</h4>
+                <p>Presenting Asiri arts in international biennials and forums through a contemporary vision that reveals the diversity of Saudi identity through an Asiri lens. Cooperation with UNESCO and the Ministry of Culture has commenced through joint initiatives to document and empower these granular cultures—including the design of a sonic identity for Asir, a musical work inspired by the region's nature, intended to serve as a global signature wherever culturally and religiously appropriate.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">Status</span>
+            These initiatives are <strong>not mere proposals</strong> but a working
+            plan whose implementation has commenced on the ground. Certain steps,
+            however, require a legislative body to formally adopt and advance them—
+            a matter for which I respectfully seek institutional support.
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="asir-visual">
+              <div class="asir-title">Three Tiers of Impact</div>
+              <div class="asir-rings">
+                <div class="ring ring-outer">
+                  <div class="ring-label">
+                    <strong>Global</strong>
+                    <small>UNESCO · Biennials</small>
+                  </div>
+                </div>
+                <div class="ring ring-middle">
+                  <div class="ring-label">
+                    <strong>National</strong>
+                    <small>Saudi Creative Sector</small>
+                  </div>
+                </div>
+                <div class="ring ring-inner">
+                  <div class="ring-label">
+                    <strong>Local</strong>
+                    <small>Al-Muftaha</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project">
+        <div class="project-marker">№ 02</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">Immersive Design</span>
+            <span class="project-tag">University Initiative</span>
+            <span class="project-tag">Cultural Pedagogy</span>
+          </div>
+          <h3 class="project-title">The Crossing Lab</h3>
+          <p class="project-subtitle">An experimental space at the Riyadh University of the Arts</p>
+          <p class="project-description">
+            An experimental space within the Riyadh University of the Arts that
+            presents culture as a <em>lived experience</em> rather than as content
+            to be displayed. The project designs interactive pathways which move
+            the visitor sequentially from observation, to interaction, to
+            emotional resonance—through immersive experiences anchored in
+            <strong>sound, narrative, and sensation</strong>, without recourse to
+            direct explanation.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">①</div>
+              <div class="pillar-content">
+                <h4>The Problem It Addresses</h4>
+                <p>The structural weakness of interaction in conventional cultural-display models—answered here by a complete journey: an unconventional entry, a movement through discovery and encounter, and ultimately an inner transformation in the visitor.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">②</div>
+              <div class="pillar-content">
+                <h4>Three Modular Components</h4>
+                <p>A core experience adaptable by theme; a living cultural archive that grows alongside each iteration; and a digital extension that sustains the impact beyond the physical visit.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">③</div>
+              <div class="pillar-content">
+                <h4>Pilot &amp; Scalable Vision</h4>
+                <p>Implementation begins with a Pilot inside the university, with full structural capacity to develop and scale across thematic areas: local identity, everyday culture, contemporary arts.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">Aim</span>
+            To position the university as <strong>a leading platform</strong> in
+            advancing a new model of cultural experience—one that joins education
+            with practice, and that creates genuine impact upon students and
+            audiences alike.
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="lab-visual">
+              <div class="lab-stage">
+                <div class="lab-stage-num">I</div>
+                <div class="lab-stage-content">
+                  <h5>Entry</h5>
+                  <span>An unconventional threshold</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">II</div>
+                <div class="lab-stage-content">
+                  <h5>Observation</h5>
+                  <span>Looking, before being asked to look</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">III</div>
+                <div class="lab-stage-content">
+                  <h5>Interaction</h5>
+                  <span>Sound · narrative · sensation</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">IV</div>
+                <div class="lab-stage-content">
+                  <h5>Encounter</h5>
+                  <span>The moment of recognition</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">V</div>
+                <div class="lab-stage-content">
+                  <h5>Transformation</h5>
+                  <span>An inward shift carried home</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project">
+        <div class="project-marker">№ 03</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">Cultural Sustainability</span>
+            <span class="project-tag">UNESCO MONDIACULT 2025</span>
+            <span class="project-tag">Saudi Orchestra · NYC 2023</span>
+          </div>
+          <h3 class="project-title">Things as Instruments</h3>
+          <p class="project-subtitle">From the southern household to the international stage</p>
+          <p class="project-description">
+            In 2023, I submitted a formal proposal to the Saudi Ministry of
+            Culture under the title <em>Cultural Sustainability</em>—advocating
+            for the inclusion of southern household objects (the metal <em>najr</em>,
+            the oil tin, the <em>khanjar</em> against the barrel) as legitimate
+            musical instruments capable of carrying Saudi identity to the world.
+            The proposal was implemented in the <strong>Saudi Orchestra's
+            New York 2023 tour</strong>. From this seed grew the wider principle
+            <em>Culture is Ordinary</em>, whose written contribution was accepted
+            into the <strong>UNESCO MONDIACULT 2025 Digital Library</strong>—the
+            sole individual Saudi contribution accepted for that conference.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">♪</div>
+              <div class="pillar-content">
+                <h4>A Cultural Music Line</h4>
+                <p>The production of a music line rooted in cultural specificity, into which "ordinary things" are inducted as instruments. National songs are heard only on national occasions; the proposition advanced here is that our songs should be heard <em>every day</em>.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">⊙</div>
+              <div class="pillar-content">
+                <h4>Stories Behind the Songs</h4>
+                <p>Each region of the Kingdom holds tribes, governorates, heritages, dances, and stories. A musical work about <em>Aja and Salma</em> can become a poem; a poem can become a song; a song can carry culture to the farthest place imaginable.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">⌂</div>
+              <div class="pillar-content">
+                <h4>Summer Music Schools</h4>
+                <p>The establishment of summer music institutions in cities that lack them—so that children rich in music need not be exiled from their hometowns, and so that no passion is buried in a town empty of opportunity.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">A Personal Note</span>
+            At four years old, I fell in love with a song I heard on my elder
+            brother's computer. I waited each day for him to return from school
+            so I could hear it again. As a schoolboy I copied songs from the
+            driver's radio into a small notebook, that I might find them later.
+            To learn music itself, I had to leave my city—because my city had
+            no place to teach it. <strong>Every part of this portfolio is, at
+            its root, a request that no other child be made to leave for the
+            same reason.</strong>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="objects-visual">
+              <div class="object-card">
+                <div class="object-symbol">⊕</div>
+                <div class="object-name">The Najr</div>
+                <div class="object-becomes">Becomes Music</div>
+                <div class="object-music">Brass mortar struck on its hollow side</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">▢</div>
+                <div class="object-name">The Oil Tin</div>
+                <div class="object-becomes">Becomes Rhythm</div>
+                <div class="object-music">A vessel that once held oil now holds the beat</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">◇</div>
+                <div class="object-name">The Khanjar</div>
+                <div class="object-becomes">Becomes Voice</div>
+                <div class="object-music">Right hand strikes the dagger to the barrel</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">○</div>
+                <div class="object-name">The Oil Barrel</div>
+                <div class="object-becomes">Becomes Bass</div>
+                <div class="object-music">Left palm answers in deep, hollow rhythm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-number">03</div>
+        <div class="stat-label">Integrated Projects</div>
+        <div class="stat-sub">Local · National · Global</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">2023</div>
+        <div class="stat-label">Saudi Orchestra · NYC</div>
+        <div class="stat-sub">Implementation of "Things as Instruments"</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">01</div>
+        <div class="stat-label">UNESCO Acceptance</div>
+        <div class="stat-sub">Sole Saudi individual contribution · MONDIACULT 2025</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Ordinary Objects</div>
+        <div class="stat-sub">Awaiting their music</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy">
+    <div class="quote">
+      A people who fashioned instruments from the very absence of instruments
+      deserves to have its music carried to the world the way the breeze carries
+      from their souls—without ornament, and without translation.
+    </div>
+    <div class="quote-author">Hatem Mohammed, 2026</div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact-en">
+    <div class="contact-inner">
+      <div class="contact-eyebrow">— Correspondence</div>
+      <h2 class="contact-title">For Conversations<br>That Begin Quietly</h2>
+      <p class="contact-text">
+        This portfolio is offered as a starting point for any sincere
+        correspondence on cultural planning, the international advancement
+        of Saudi cultural identity, or the projects gathered here. I welcome
+        institutional collaboration, academic engagement, and quiet conversation
+        in equal measure.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:hatem-alhasan@hotmail.com" class="contact-card">
+          <div class="contact-label">Email</div>
+          <span class="contact-value">hatem-alhasan@hotmail.com</span>
+        </a>
+        <a href="tel:+966551331255" class="contact-card">
+          <div class="contact-label">Phone</div>
+          <span class="contact-value">+966 55 133 1255</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-text">© Hatem Mohammed · 2026</div>
+  </footer>
+
+</div>
+
+
+<!-- ============================================================
+     ARABIC CONTENT — completely independent
+     ============================================================ -->
+<div id="content-ar" class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-decoration animate-shimmer"></div>
+    <div class="hero-text">
+      <div class="hero-eyebrow">بورتفوليو في السياسات والتخطيط الثقافي · ٢٠٢٦</div>
+      <h1>الثقافة تبدأ من <span class="highlight">العادي</span></h1>
+      <p class="hero-subtitle">
+        بورتفوليو في التخطيط الثقافي وتطوير الحضور الدولي للهوية السعودية —
+        أكاديميًا وفنيًا ودبلوماسيًا. ينطلق العمل من قناعةٍ مركزيّة: أنّ أصغر الأشياء
+        وأقلّها لفتًا في حياتنا اليومية تحمل أكثف المعاني الثقافية، وأنّ الاعتراف
+        بها فعلٌ سياساتيٌّ بحدّ ذاته.
+      </p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">التخصص</div>
+          <div class="hero-meta-value">التخطيط الثقافي</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">المحور</div>
+          <div class="hero-meta-value">الهوية · الموروث · الدبلوماسية</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">الإصدار</div>
+          <div class="hero-meta-value">الأول · ٢٠٢٦</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card hero-card-1">
+        <div class="card-number">№ ٠١</div>
+        <div class="card-title-main">استراتيجية عسير</div>
+        <div class="card-title-sub">خطّة ثقافية إقليمية</div>
+      </div>
+      <div class="hero-card hero-card-2">
+        <div class="card-number">№ ٠٢</div>
+        <div class="card-title-main">مختبر العبور</div>
+        <div class="card-title-sub">مختبرٌ ثقافيٌّ تفاعلي</div>
+      </div>
+      <div class="hero-card hero-card-3">
+        <div class="card-number">№ ٠٣</div>
+        <div class="card-title-main">آلاتٌ من الأشياء</div>
+        <div class="card-title-sub">يونسكو موندياكولت ٢٠٢٥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about-ar">
+    <div class="about-inner">
+      <div>
+        <div class="about-label">— نبذة</div>
+        <h2 class="about-title">باحثٌ في تقاطع<br>الثقافة والحياة<br>العامة</h2>
+        <div class="skills-grid">
+          <div class="skill-tag">التخطيط الثقافي</div>
+          <div class="skill-tag">الدبلوماسية الثقافية</div>
+          <div class="skill-tag">تطوير الهوية</div>
+          <div class="skill-tag">التراث غير المادي</div>
+          <div class="skill-tag">البرامج التفاعلية</div>
+          <div class="skill-tag">القوة الناعمة</div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>
+          يتمحور اشتغالي حول تطوير الحضور الدولي للهوية الثقافية السعودية على
+          كافة الأصعدة — الأكاديمية، والفنية، والدبلوماسية. أنظر إلى الثقافة لا
+          بوصفها مجال حفظٍ وصون، بل بوصفها <strong>رأس مالٍ حيٍّ متحرّك</strong>:
+          شيءٌ يمكن تصميمه وبرمجته وترجمته إلى تجاربَ تحمل صوت البلد إلى العالم.
+        </p>
+        <p>
+          ما يُؤطّر مقاربتي اهتمامٌ خاصٌّ بـ<strong>العادي</strong> — تلك الأشياء
+          والممارسات الصغيرة اليومية التي نتجاوزها عادةً لأنّها أقربُ إلينا من
+          أن نراها. مدقُّ النّحاس، عبوّةُ الزيت، لقاءُ طفلٍ أوّلَ أغنيةٍ على المذياع:
+          ليست أشياءَ هامشية. هي بالضبط حيث تسكن الهوية الثقافية بأكثف صورها،
+          وحيث تنتظر أعمقُ القصص الدولية مَن يحملها.
+        </p>
+        <p>
+          يجمع هذا البورتفوليو ثلاثة مشاريع متّصلة بدأتُ من خلالها بترجمة هذه
+          القناعة إلى ممارسةٍ فعلية — على مستوياتٍ إقليمية ووطنية ودولية.
+          كلُّ مشروعٍ يقوم على شروطه الخاصّة، ومجتمعةً تُشكّل مسارًا واحدًا
+          من العمل.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach" id="approach-ar">
+    <div class="approach-inner">
+      <div class="approach-eyebrow">— المنطلق النظري —</div>
+      <h2 class="approach-title">الثقافة <span class="accent">عادية</span></h2>
+      <div class="approach-divider"></div>
+
+      <div class="approach-body">
+        <div class="approach-text">
+          <p>
+            حين نسمع كلمة «ثقافة» نتّجه ذهنيًا نحو المتاحف الكبرى والمخطوطات
+            النادرة والتعبيرات الفنية المصقولة. لكن الثقافة في جنوب المملكة
+            تتجلّى بصورةٍ أهدأ — في إيقاعات الحياة اليومية، والبساطة، والقربِ
+            المُقيم من الأرض.
+          </p>
+          <p>
+            تسكن في رنين <strong>المَدَق</strong> النحاسي حين يُقرَع من جداره
+            المجوَّف، وفي صدى صفيح الزيت، وفي قَرْع <strong>الخنجر</strong> على
+            برميل الزيت. هذه ليست أدواتٍ أو عاداتٍ صرفة؛ هي شهاداتٌ حيّة على
+            علاقة المجتمع بمحيطه — برهانٌ أنّ أكثر الأشياء عاديةً تستطيع حمل ثقل
+            الهوية كاملًا.
+          </p>
+          <p>
+            الاعتراف بالثقافة العادية هويةً شرعيةً يتوافق مع الرؤية الموسّعة
+            لمؤتمر اليونسكو موندياكولت: توسيعُ السرديّات الثقافية، وتكريمُ الطيف
+            الكامل للتعبير الإنساني — بما فيه ذلك المتجذّر في أكثر أصوات البيت
+            ألفةً.
+          </p>
+        </div>
+
+        <div class="approach-pillars">
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">المنطلق الأول</div>
+            <div class="approach-pillar-title">من العدم، موسيقى</div>
+            <div class="approach-pillar-text">في الجنوب، لم تأتِ الموسيقى دائمًا من آلاتٍ بمفهومنا المتعارف. أتت من العدم — من الارتجال، من خنجرٍ يَقرع المعدن، من أدواتٍ صارت صوتًا.</div>
+          </div>
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">المنطلق الثاني</div>
+            <div class="approach-pillar-title">العادي قوّةٌ ناعمة</div>
+            <div class="approach-pillar-text">معاملة الثقافة العادية هويةً شرعية تفتح طريقًا لدبلوماسيةٍ ثقافية ناعمة تتردّد في العالم بصدقٍ يفوق أيّ إيماءةٍ ضخمة.</div>
+          </div>
+          <div class="approach-pillar">
+            <div class="approach-pillar-num">المنطلق الثالث</div>
+            <div class="approach-pillar-title">الإنصات قبل التصميم</div>
+            <div class="approach-pillar-text">المشروع الثقافي الجادّ يُنصت أولًا لأدقّ تفاصيل المكان، ثم يصمّم تجاربَ تتيح للآخرين أن يُنصتوا أيضًا — أكاديميًا، فنيًا، دبلوماسيًا.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects-ar">
+    <div class="section-header">
+      <div class="section-number">№ ٠١ — ٠٣</div>
+      <div>
+        <div class="section-title">ثلاثة مشاريع تطبيقية</div>
+      </div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <article class="project">
+        <div class="project-marker">№ ٠١</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">استراتيجية ثقافية إقليمية</span>
+            <span class="project-tag">مسار اليونسكو</span>
+            <span class="project-tag">قيد التنفيذ</span>
+          </div>
+          <h3 class="project-title">استراتيجية تطوير<br>فنون وثقافة عسير</h3>
+          <p class="project-subtitle">رؤيةٌ ثلاثية: محلية، وطنية، عالمية</p>
+          <p class="project-description">
+            رؤيةٌ استثماريّة-ثقافيّة تُحوِّل عسير من منطقةٍ تحفظ تراثها إلى
+            <strong>مختبرٍ وطنيٍّ للإبداع</strong>، يُصدّر نماذجه إلى المملكة
+            والعالم. تشتغل الاستراتيجية على ثلاثة مستويات متكاملة بشكلٍ متزامن،
+            كلُّ مستوًى يستمدّ شرعيّته ممّا تحته ويُغذّي ما فوقه.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">م</div>
+              <div class="pillar-content">
+                <h4>محليًا · داخل المنطقة</h4>
+                <p>إعادة تمكين قرية المفتاحة لتكون مقرًا دائمًا للمعارض الفنية والثقافية في عسير، عبر توثيق فنون عسير وإعادة تقديمها بأساليب معاصرة تحمل بُعدًا عالميًا. وإدخال ثقافة عسير في التعليم من خلال ورشٍ وفعاليات تطبيقية داخل المدارس والجامعات تُعرّف الجيل بثقافته وهويته المحلية، وتُنمّي الاعتزاز بالجذور والانتماء.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">و</div>
+              <div class="pillar-content">
+                <h4>وطنيًا · على مستوى المملكة</h4>
+                <p>تقديم عسير كمختبرٍ وطنيٍّ للإبداع، تُطوَّر فيه نماذج ثقافية وفنية يمكن تصديرها إلى بقية مناطق المملكة، بما يُعزّز الدور الريادي للمنطقة في المشهد الثقافي السعودي. واستقطاب صنّاع المحتوى والمنتجين لتصوير أعمالهم داخل المنطقة، بما يُسهم في تنشيط الحركة الثقافية والاقتصادية وإبراز جماليات عسير الطبيعية والتراثية في الدراما والفنون الوطنية.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">ع</div>
+              <div class="pillar-content">
+                <h4>عالميًا · بالتعاون مع اليونسكو</h4>
+                <p>تقديم فنون عسير بطريقةٍ مبتكرة في المحافل والبيناليات الدولية، ضمن رؤيةٍ حديثة تُظهر تنوّع الهوية السعودية من منظورٍ عسيريٍّ معاصر. وقد بدأ المسار فعليًا عبر مبادرات مشتركة مع اليونسكو ووزارة الثقافة لتدوين هذه الثقافات الدقيقة وتمكينها — ومن ضمنها ابتكار هويةٍ سمعية لعسير، وعملٍ موسيقيٍّ مستوحى من طبيعة المنطقة وثقافتها، ليكون رمزًا عالميًا يُعرّف بعسير في الأماكن التي تسمح بذلك دينيًا وثقافيًا.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">الوضع الحالي</span>
+            هذه المبادرات <strong>ليست مجرّد مقترحات</strong>، بل خطّة عملٍ بدأتُ
+            فعليًا في تنفيذها على أرض الواقع. غير أنّ بعض الخطوات تتطلّب جهةً
+            تشريعية تتبنّاها وتتقدّم بها رسميًا، وأتطلّع لدعمكم في هذا الصدد.
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="asir-visual">
+              <div class="asir-title">ثلاثة مستويات للأثر</div>
+              <div class="asir-rings">
+                <div class="ring ring-outer">
+                  <div class="ring-label">
+                    <strong>عالمي</strong>
+                    <small>اليونسكو · البيناليات</small>
+                  </div>
+                </div>
+                <div class="ring ring-middle">
+                  <div class="ring-label">
+                    <strong>وطني</strong>
+                    <small>القطاع الإبداعي السعودي</small>
+                  </div>
+                </div>
+                <div class="ring ring-inner">
+                  <div class="ring-label">
+                    <strong>محلي</strong>
+                    <small>المفتاحة</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project">
+        <div class="project-marker">№ ٠٢</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">تصميم تفاعلي</span>
+            <span class="project-tag">مبادرة جامعية</span>
+            <span class="project-tag">التربية الثقافية</span>
+          </div>
+          <h3 class="project-title">مختبر العبور</h3>
+          <p class="project-subtitle">مساحةٌ تجريبية في جامعة الرياض للفنون</p>
+          <p class="project-description">
+            مساحةٌ تجريبية داخل جامعة الرياض للفنون، تُقدّم الثقافة كـ<strong>تجربةٍ
+            تُعاش</strong> لا كمحتوًى يُعرض. يقوم المشروع على تصميم مساراتٍ تفاعلية
+            تنقل الزائر من المشاهدة إلى التفاعل ثمّ إلى التأثُّر، عبر تجربةٍ
+            immersive تعتمد على الصوت والسرد والحسّ، دون الاعتماد على الشرح
+            المباشر.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">١</div>
+              <div class="pillar-content">
+                <h4>المشكلة التي يعالجها</h4>
+                <p>ضعف التفاعل في النماذج الثقافية التقليدية — تعالجه رحلةٌ متكاملة: دخولٌ غير تقليدي، فاكتشاف، فمواجهة، فتحوُّلٌ داخليّ لدى الزائر.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">٢</div>
+              <div class="pillar-content">
+                <h4>ثلاثة مكوّنات قابلة للتعديل</h4>
+                <p>تجربةٌ أساسية قابلة للتغيير حسب الموضوع، وأرشيفٌ ثقافيٌّ حيّ، وامتدادٌ رقميٌّ يُعزّز استمرارية الأثر بعد الزيارة.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">٣</div>
+              <div class="pillar-content">
+                <h4>مرحلةٌ تجريبية ورؤيةٌ قابلة للتوسّع</h4>
+                <p>يبدأ التنفيذ بتجربةٍ أولى (Pilot) داخل الجامعة، قابلة للتطوير والتوسّع لاحقًا عبر مجالات متعدّدة: الهوية المحلية، الثقافة اليومية، الفنون المعاصرة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">الهدف</span>
+            أن تكون الجامعة <strong>منصّةً رائدة</strong> في تقديم نموذجٍ جديد
+            للتجارب الثقافية، يجمع التعليم بالممارسة، ويصنع أثرًا حقيقيًا في
+            الطلّاب والجمهور معًا.
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="lab-visual">
+              <div class="lab-stage">
+                <div class="lab-stage-num">١</div>
+                <div class="lab-stage-content">
+                  <h5>الدخول</h5>
+                  <span>عتبةٌ غير تقليدية</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">٢</div>
+                <div class="lab-stage-content">
+                  <h5>المشاهدة</h5>
+                  <span>النظر، قبل أن يُطلب منك أن تنظر</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">٣</div>
+                <div class="lab-stage-content">
+                  <h5>التفاعل</h5>
+                  <span>صوت · سرد · حسّ</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">٤</div>
+                <div class="lab-stage-content">
+                  <h5>المواجهة</h5>
+                  <span>لحظة التعرّف</span>
+                </div>
+              </div>
+              <div class="lab-stage">
+                <div class="lab-stage-num">٥</div>
+                <div class="lab-stage-content">
+                  <h5>التحوُّل</h5>
+                  <span>تحوُّلٌ داخليٌّ يُحمَل إلى البيت</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project">
+        <div class="project-marker">№ ٠٣</div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="project-tag">الاستدامة الثقافية</span>
+            <span class="project-tag">يونسكو موندياكولت ٢٠٢٥</span>
+            <span class="project-tag">الأوركسترا السعودية · نيويورك ٢٠٢٣</span>
+          </div>
+          <h3 class="project-title">آلاتٌ من الأشياء</h3>
+          <p class="project-subtitle">من بيت الجنوب إلى المسرح الدولي</p>
+          <p class="project-description">
+            في عام ٢٠٢٣ تقدّمتُ بمقترحٍ رسميٍّ لوزارة الثقافة السعودية بعنوان
+            «الاستدامة الثقافية» — يُنادي بإدراج أدوات الجنوب (المَدَق النحاسي،
+            عبوّة الزيت، الخنجر على البرميل) آلاتٍ موسيقيةً شرعية تحمل الهوية
+            السعودية إلى العالم. تُرجم المقترح فعليًا في
+            <strong>جولة الأوركسترا السعودية بنيويورك ٢٠٢٣</strong>. ومن هذه
+            البذرة وُلد المبدأ الأشمل «الثقافة عادية»، الذي اعتُمدت ورقته في
+            <strong>المكتبة الرقمية لمؤتمر اليونسكو موندياكولت ٢٠٢٥</strong> —
+            وهي المشاركة الفردية السعودية الوحيدة المعتمدة لذلك المؤتمر.
+          </p>
+
+          <div class="project-pillars">
+            <div class="pillar">
+              <div class="pillar-num">♪</div>
+              <div class="pillar-content">
+                <h4>خطٌّ موسيقيٌّ ثقافي</h4>
+                <p>إنتاج خطٍّ موسيقيٍّ ثقافيٍّ تُضاف إليه «الأشياء العادية» آلاتٍ موسيقية. الأعمال الوطنية تُستمَع في المناسبات الوطنية فقط، ونحن نريد أن تُسمَع أغنياتنا كلَّ يوم.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">⊙</div>
+              <div class="pillar-content">
+                <h4>القصص خلف الأغاني</h4>
+                <p>كلُّ منطقةٍ في المملكة تحمل قبائلَ ومحافظاتٍ وتراثًا ورقصاتٍ وحكايات. يمكن لعملٍ موسيقيٍّ عن «أجا وسلمى» أن يصير قصيدة، ولقصيدةٍ أن تصير أغنية، ولأغنيةٍ أن تنقل الثقافة إلى أبعد مكان.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">⌂</div>
+              <div class="pillar-content">
+                <h4>مؤسّسات الموسيقى الصيفية</h4>
+                <p>إنشاء مؤسّساتٍ صيفية لتعلّم الموسيقى في المُدن التي لا تحتويها — كي لا يتغرّب أبناؤها المليئون بالموسيقى عن مدنهم، وكي لا يُدفَن شغف من لا تسمح ظروفهم بترك مدينةٍ خاويةٍ من الفرص.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <span class="achievement-label">شهادة شخصية</span>
+            في الرابعة من عمري، أُغرمتُ بأغنيةٍ سمعتُها على حاسوب أخي. كنتُ
+            أنتظر كلَّ يومٍ عودته من المدرسة لأسمعها من جديد. وحين كبرتُ قليلًا،
+            صرتُ أُدوّن في مفكّرةٍ صغيرة الأغنياتِ التي يبثّها مذياع السائق، كي
+            أبحث عنها لاحقًا. ولكي أتعلّم الموسيقى، اضطررتُ لمغادرة مدينتي —
+            لأنّ مدينتي لم تكن تحوي مكانًا لتعليمها. <strong>كلُّ جزءٍ من هذا
+            البورتفوليو هو سؤالٌ ألّا يُضطرَّ طفلٌ آخر للرحيل من أجل السبب
+            نفسه.</strong>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="visual-frame">
+            <div class="objects-visual">
+              <div class="object-card">
+                <div class="object-symbol">⊕</div>
+                <div class="object-name">المَدَق</div>
+                <div class="object-becomes">يصير موسيقى</div>
+                <div class="object-music">المَدَق النحاسي يُقرَع من جداره المجوَّف</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">▢</div>
+                <div class="object-name">عبوّة الزيت</div>
+                <div class="object-becomes">تصير إيقاعًا</div>
+                <div class="object-music">صفيحٌ احتضن الزيت، يحتضن الإيقاع الآن</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">◇</div>
+                <div class="object-name">الخنجر</div>
+                <div class="object-becomes">يصير صوتًا</div>
+                <div class="object-music">اليُمنى تقرع الخنجر على البرميل</div>
+              </div>
+              <div class="object-card">
+                <div class="object-symbol">○</div>
+                <div class="object-name">برميل الزيت</div>
+                <div class="object-becomes">يصير عمقًا</div>
+                <div class="object-music">اليُسرى تردّ بإيقاعٍ عميقٍ مجوَّف</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-number">٠٣</div>
+        <div class="stat-label">مشاريع متكاملة</div>
+        <div class="stat-sub">محلي · وطني · عالمي</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">٢٠٢٣</div>
+        <div class="stat-label">الأوركسترا السعودية · نيويورك</div>
+        <div class="stat-sub">تنفيذ مقترح «آلات من الأشياء»</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">٠١</div>
+        <div class="stat-label">قَبول اليونسكو</div>
+        <div class="stat-sub">المشاركة الفردية السعودية الوحيدة · موندياكولت ٢٠٢٥</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">أشياء عادية</div>
+        <div class="stat-sub">تنتظر موسيقاها</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy">
+    <div class="quote">
+      شعبٌ صنع من اللاشيء آلاتٍ تُخرج أجمل المعازف، يستحقّ أن تُنقل موسيقاه إلى
+      العالم كنسيم أرواحهم — بلا تكلُّف، وبلا ترجمة.
+    </div>
+    <div class="quote-author">حاتم محمد، ٢٠٢٦</div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact-ar">
+    <div class="contact-inner">
+      <div class="contact-eyebrow">— للتواصل</div>
+      <h2 class="contact-title">للحوارات التي<br>تبدأ بهدوء</h2>
+      <p class="contact-text">
+        يُقدَّم هذا البورتفوليو بدايةً لأيّ مراسلةٍ جادّة حول التخطيط الثقافي،
+        أو تطوير الحضور الدولي للهوية السعودية، أو المشاريع المُجتمعة هنا.
+        أرحّب بالشراكات المؤسّسية، والحوارات الأكاديمية، والمراسلات الهادئة
+        على حدٍّ سواء.
+      </p>
+
+      <div class="contact-grid">
+        <a href="mailto:hatem-alhasan@hotmail.com" class="contact-card">
+          <div class="contact-label">البريد الإلكتروني</div>
+          <span class="contact-value">hatem-alhasan@hotmail.com</span>
+        </a>
+        <a href="tel:+966551331255" class="contact-card">
+          <div class="contact-label">الهاتف</div>
+          <span class="contact-value">+966 55 133 1255</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-text">© حاتم محمد · ٢٠٢٦</div>
+  </footer>
+
+</div>
+
+<script>
+  // Language toggle — full content swap
+  const langButtons = document.querySelectorAll('.lang-btn');
+  const body = document.body;
+  const navBrand = document.getElementById('nav-brand');
+  const navLinks = document.getElementById('nav-links');
+
+  const navData = {
+    en: {
+      brand: 'Hatem Mohammed',
+      links: [
+        { href: '#about-en', label: 'About' },
+        { href: '#approach-en', label: 'Approach' },
+        { href: '#projects-en', label: 'Projects' },
+        { href: '#contact-en', label: 'Contact' }
+      ]
+    },
+    ar: {
+      brand: 'حاتم محمد',
+      links: [
+        { href: '#about-ar', label: 'نبذة' },
+        { href: '#approach-ar', label: 'المنطلق' },
+        { href: '#projects-ar', label: 'المشاريع' },
+        { href: '#contact-ar', label: 'تواصل' }
+      ]
+    }
+  };
+
+  function setLanguage(lang) {
+    body.classList.remove('lang-en', 'lang-ar');
+    body.classList.add('lang-' + lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    navBrand.textContent = navData[lang].brand;
+    navLinks.innerHTML = navData[lang].links
+      .map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join('');
+
+    langButtons.forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+
+    // Re-trigger reveal on the now-visible content
+    setTimeout(() => observeProjects(), 100);
+  }
+
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  // Initial nav setup
+  setLanguage('en');
+
+  // Reveal animations on scroll
+  let observer;
+  function observeProjects() {
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    const visibleContainer = body.classList.contains('lang-en')
+      ? document.getElementById('content-en')
+      : document.getElementById('content-ar');
+    visibleContainer.querySelectorAll('.project').forEach(p => observer.observe(p));
+  }
+  observeProjects();
+
+  // Hide nav on scroll down, show on scroll up
+  let lastScroll = 0;
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    if (current > lastScroll && current > 100) {
+      nav.style.transform = 'translateY(-100%)';
+    } else {
+      nav.style.transform = 'translateY(0)';
+    }
+    lastScroll = current;
+  });
+</script>
+</body>
+</html>
