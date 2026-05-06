@@ -787,19 +787,11 @@
     justify-content: center;
     align-items: center;
   }
-  .asir-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-align: center;
-    color: var(--accent-deep);
-  }
-  body.lang-en .asir-title { font-style: italic; font-weight: 600; }
 
   .asir-rings {
     position: relative;
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
     aspect-ratio: 1;
     margin: 0 auto;
   }
@@ -1245,6 +1237,24 @@
     .stats-inner { grid-template-columns: 1fr; }
     .project { padding: 24px; }
     .skills-grid { grid-template-columns: 1fr; }
+
+    /* Asir rings on mobile */
+    .asir-visual { padding: 20px; }
+    .asir-rings { max-width: 280px; }
+    .ring-outer { font-size: 14px; }
+    .ring-middle { font-size: 13px; inset: 17%; }
+    .ring-inner { font-size: 12px; inset: 35%; }
+    .ring { padding-top: 10px; }
+    .ring-label small { font-size: 9px; letter-spacing: 0.5px; }
+  }
+
+  @media (max-width: 400px) {
+    .asir-rings { max-width: 240px; }
+    .ring-outer { font-size: 13px; }
+    .ring-middle { font-size: 12px; inset: 16%; }
+    .ring-inner { font-size: 11px; inset: 34%; }
+    .ring { padding-top: 8px; }
+    .ring-label small { font-size: 8px; }
   }
 </style>
 </head>
@@ -1302,17 +1312,17 @@
 
     <div class="hero-visual">
       <div class="hero-card hero-card-1">
-        <div class="card-number">№ 01</div>
+        <div class="card-number">01</div>
         <div class="card-title-main">Asir Strategy</div>
         <div class="card-title-sub">A regional cultural plan</div>
       </div>
       <div class="hero-card hero-card-2">
-        <div class="card-number">№ 02</div>
+        <div class="card-number">02</div>
         <div class="card-title-main">The Crossing Lab</div>
-        <div class="card-title-sub">An immersive cultural laboratory</div>
+        <div class="card-title-sub">A laboratory for arts students</div>
       </div>
       <div class="hero-card hero-card-3">
-        <div class="card-number">№ 03</div>
+        <div class="card-number">03</div>
         <div class="card-title-main">Things as Instruments</div>
         <div class="card-title-sub">UNESCO MONDIACULT 2025</div>
       </div>
@@ -1419,7 +1429,7 @@
   <!-- Projects -->
   <section class="projects" id="projects-en">
     <div class="section-header">
-      <div class="section-number">№ 01 — 03</div>
+      <div class="section-number">01 — 03</div>
       <div>
         <div class="section-title">Three Projects in Practice</div>
       </div>
@@ -1430,7 +1440,7 @@
 
       <!-- PROJECT 1 -->
       <article class="project">
-        <div class="project-marker">№ 01</div>
+        <div class="project-marker">01</div>
         <div class="project-info">
           <div class="project-tags">
             <span class="project-tag">Regional Cultural Strategy</span>
@@ -1471,20 +1481,11 @@
               </div>
             </div>
           </div>
-
-          <div class="achievement">
-            <span class="achievement-label">Status</span>
-            These initiatives are <strong>not mere proposals</strong> but a working
-            plan whose implementation has commenced on the ground. Certain steps,
-            however, require a legislative body to formally adopt and advance them—
-            a matter for which I respectfully seek institutional support.
-          </div>
         </div>
 
         <div class="project-visual">
           <div class="visual-frame">
             <div class="asir-visual">
-              <div class="asir-title">Three Tiers of Impact</div>
               <div class="asir-rings">
                 <div class="ring ring-outer">
                   <div class="ring-label">
@@ -1512,55 +1513,56 @@
 
       <!-- PROJECT 2 -->
       <article class="project">
-        <div class="project-marker">№ 02</div>
+        <div class="project-marker">02</div>
         <div class="project-info">
           <div class="project-tags">
-            <span class="project-tag">Immersive Design</span>
-            <span class="project-tag">University Initiative</span>
-            <span class="project-tag">Cultural Pedagogy</span>
+            <span class="project-tag">Experience Design</span>
+            <span class="project-tag">Arts Education</span>
+            <span class="project-tag">Riyadh University of the Arts</span>
           </div>
           <h3 class="project-title">The Crossing Lab</h3>
-          <p class="project-subtitle">An experimental space at the Riyadh University of the Arts</p>
+          <p class="project-subtitle">A university laboratory dedicated to students of Riyadh University of the Arts</p>
           <p class="project-description">
-            An experimental space within the Riyadh University of the Arts that
-            presents culture as a <em>lived experience</em> rather than as content
-            to be displayed. The project designs interactive pathways which move
-            the visitor sequentially from observation, to interaction, to
-            emotional resonance—through immersive experiences anchored in
-            <strong>sound, narrative, and sensation</strong>, without recourse to
-            direct explanation.
+            A space within the Riyadh University of the Arts that offers
+            cultural experiences <em>to be lived</em> rather than taught.
+            Each semester carries a different theme—<strong>sound, identity,
+            the city</strong>—into which the student enters, discovers, and
+            interacts, and from which the student emerges with a creative
+            work that reflects their own discipline. The Lab is conceived
+            as the first step in a wider strategy of excellence in arts
+            education.
           </p>
 
           <div class="project-pillars">
             <div class="pillar">
               <div class="pillar-num">①</div>
               <div class="pillar-content">
-                <h4>The Problem It Addresses</h4>
-                <p>The structural weakness of interaction in conventional cultural-display models—answered here by a complete journey: an unconventional entry, a movement through discovery and encounter, and ultimately an inner transformation in the visitor.</p>
+                <h4>The Core Idea</h4>
+                <p>Transforming education from theory into a real, lived experience that binds every discipline—film, music, design, cultural projects—into a single integrated track that produces strong artistic outcomes.</p>
               </div>
             </div>
             <div class="pillar">
               <div class="pillar-num">②</div>
               <div class="pillar-content">
-                <h4>Three Modular Components</h4>
-                <p>A core experience adaptable by theme; a living cultural archive that grows alongside each iteration; and a digital extension that sustains the impact beyond the physical visit.</p>
+                <h4>A Theme Each Semester</h4>
+                <p>Sound. Identity. The city. Each thematic cycle reframes the Lab so that the same modular space yields radically different student work—every passage through it is its own crossing.</p>
               </div>
             </div>
             <div class="pillar">
               <div class="pillar-num">③</div>
               <div class="pillar-content">
-                <h4>Pilot &amp; Scalable Vision</h4>
-                <p>Implementation begins with a Pilot inside the university, with full structural capacity to develop and scale across thematic areas: local identity, everyday culture, contemporary arts.</p>
+                <h4>The Outcome</h4>
+                <p>The student leaves the Lab not with notes but with a creative work in their own field—a film, a composition, a design, a cultural project—anchored in what they lived inside the experience.</p>
               </div>
             </div>
           </div>
 
           <div class="achievement">
-            <span class="achievement-label">Aim</span>
-            To position the university as <strong>a leading platform</strong> in
-            advancing a new model of cultural experience—one that joins education
-            with practice, and that creates genuine impact upon students and
-            audiences alike.
+            <span class="achievement-label">My Role in the Project</span>
+            Cultural <strong>experience designer</strong> and strategic partner.
+            I lead the conception of the idea and oversee its implementation—
+            from the originating concept through to the moment the student
+            lives the experience inside the Lab.
           </div>
         </div>
 
@@ -1570,36 +1572,36 @@
               <div class="lab-stage">
                 <div class="lab-stage-num">I</div>
                 <div class="lab-stage-content">
-                  <h5>Entry</h5>
-                  <span>An unconventional threshold</span>
+                  <h5>Theme</h5>
+                  <span>Sound · Identity · The City</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">II</div>
                 <div class="lab-stage-content">
-                  <h5>Observation</h5>
-                  <span>Looking, before being asked to look</span>
+                  <h5>Entry</h5>
+                  <span>The student steps into the cycle</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">III</div>
                 <div class="lab-stage-content">
-                  <h5>Interaction</h5>
-                  <span>Sound · narrative · sensation</span>
+                  <h5>Discovery</h5>
+                  <span>Encountering the theme through experience</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">IV</div>
                 <div class="lab-stage-content">
-                  <h5>Encounter</h5>
-                  <span>The moment of recognition</span>
+                  <h5>Interaction</h5>
+                  <span>Working across disciplines, in real time</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">V</div>
                 <div class="lab-stage-content">
-                  <h5>Transformation</h5>
-                  <span>An inward shift carried home</span>
+                  <h5>Creative Work</h5>
+                  <span>Emerging with a piece in the student's own field</span>
                 </div>
               </div>
             </div>
@@ -1609,7 +1611,7 @@
 
       <!-- PROJECT 3 -->
       <article class="project">
-        <div class="project-marker">№ 03</div>
+        <div class="project-marker">03</div>
         <div class="project-info">
           <div class="project-tags">
             <span class="project-tag">Cultural Sustainability</span>
@@ -1808,17 +1810,17 @@
 
     <div class="hero-visual">
       <div class="hero-card hero-card-1">
-        <div class="card-number">№ ٠١</div>
+        <div class="card-number">٠١</div>
         <div class="card-title-main">استراتيجية عسير</div>
         <div class="card-title-sub">خطّة ثقافية إقليمية</div>
       </div>
       <div class="hero-card hero-card-2">
-        <div class="card-number">№ ٠٢</div>
+        <div class="card-number">٠٢</div>
         <div class="card-title-main">مختبر العبور</div>
-        <div class="card-title-sub">مختبرٌ ثقافيٌّ تفاعلي</div>
+        <div class="card-title-sub">تجارب تُعاش لطلاب الفنون</div>
       </div>
       <div class="hero-card hero-card-3">
-        <div class="card-number">№ ٠٣</div>
+        <div class="card-number">٠٣</div>
         <div class="card-title-main">آلاتٌ من الأشياء</div>
         <div class="card-title-sub">يونسكو موندياكولت ٢٠٢٥</div>
       </div>
@@ -1918,7 +1920,7 @@
   <!-- Projects -->
   <section class="projects" id="projects-ar">
     <div class="section-header">
-      <div class="section-number">№ ٠١ — ٠٣</div>
+      <div class="section-number">٠١ — ٠٣</div>
       <div>
         <div class="section-title">ثلاثة مشاريع تطبيقية</div>
       </div>
@@ -1929,7 +1931,7 @@
 
       <!-- PROJECT 1 -->
       <article class="project">
-        <div class="project-marker">№ ٠١</div>
+        <div class="project-marker">٠١</div>
         <div class="project-info">
           <div class="project-tags">
             <span class="project-tag">استراتيجية ثقافية إقليمية</span>
@@ -1968,19 +1970,11 @@
               </div>
             </div>
           </div>
-
-          <div class="achievement">
-            <span class="achievement-label">الوضع الحالي</span>
-            هذه المبادرات <strong>ليست مجرّد مقترحات</strong>، بل خطّة عملٍ بدأتُ
-            فعليًا في تنفيذها على أرض الواقع. غير أنّ بعض الخطوات تتطلّب جهةً
-            تشريعية تتبنّاها وتتقدّم بها رسميًا، وأتطلّع لدعمكم في هذا الصدد.
-          </div>
         </div>
 
         <div class="project-visual">
           <div class="visual-frame">
             <div class="asir-visual">
-              <div class="asir-title">ثلاثة مستويات للأثر</div>
               <div class="asir-rings">
                 <div class="ring ring-outer">
                   <div class="ring-label">
@@ -2008,52 +2002,52 @@
 
       <!-- PROJECT 2 -->
       <article class="project">
-        <div class="project-marker">№ ٠٢</div>
+        <div class="project-marker">٠٢</div>
         <div class="project-info">
           <div class="project-tags">
-            <span class="project-tag">تصميم تفاعلي</span>
-            <span class="project-tag">مبادرة جامعية</span>
-            <span class="project-tag">التربية الثقافية</span>
+            <span class="project-tag">تصميم تجربة</span>
+            <span class="project-tag">تعليم الفنون</span>
+            <span class="project-tag">جامعة الرياض للفنون</span>
           </div>
           <h3 class="project-title">مختبر العبور</h3>
-          <p class="project-subtitle">مساحةٌ تجريبية في جامعة الرياض للفنون</p>
+          <p class="project-subtitle">مختبر جامعي مخصّص لطلاب جامعة الرياض للفنون</p>
           <p class="project-description">
-            مساحةٌ تجريبية داخل جامعة الرياض للفنون، تُقدّم الثقافة كـ<strong>تجربةٍ
-            تُعاش</strong> لا كمحتوًى يُعرض. يقوم المشروع على تصميم مساراتٍ تفاعلية
-            تنقل الزائر من المشاهدة إلى التفاعل ثمّ إلى التأثُّر، عبر تجربةٍ
-            immersive تعتمد على الصوت والسرد والحسّ، دون الاعتماد على الشرح
-            المباشر.
+            مساحةٌ داخل جامعة الرياض للفنون تُقدّم تجارب ثقافية <strong>تُعاش بدل
+            أن تُدرَّس</strong>. كلُّ فصلٍ ثيمةٌ مختلفة — <em>الصوت، الهوية،
+            المدينة</em> — يدخلها الطالب فيكتشف ويتفاعل، ثمّ يخرج بعملٍ
+            إبداعيّ ينعكس تخصُّصه فيه. الخطوة الأولى من استراتيجية التميُّز
+            في تعليم الفنون.
           </p>
 
           <div class="project-pillars">
             <div class="pillar">
               <div class="pillar-num">١</div>
               <div class="pillar-content">
-                <h4>المشكلة التي يعالجها</h4>
-                <p>ضعف التفاعل في النماذج الثقافية التقليدية — تعالجه رحلةٌ متكاملة: دخولٌ غير تقليدي، فاكتشاف، فمواجهة، فتحوُّلٌ داخليّ لدى الزائر.</p>
+                <h4>الفكرة الجوهرية</h4>
+                <p>تحويل التعليم من نظريٍّ إلى تجربةٍ حقيقية تربط جميع التخصّصات — فيلم، موسيقى، تصميم، مشروع ثقافي — في مسارٍ واحدٍ متكاملٍ يُنتج مخرجاتٍ فنيّة قويّة.</p>
               </div>
             </div>
             <div class="pillar">
               <div class="pillar-num">٢</div>
               <div class="pillar-content">
-                <h4>ثلاثة مكوّنات قابلة للتعديل</h4>
-                <p>تجربةٌ أساسية قابلة للتغيير حسب الموضوع، وأرشيفٌ ثقافيٌّ حيّ، وامتدادٌ رقميٌّ يُعزّز استمرارية الأثر بعد الزيارة.</p>
+                <h4>ثيمة لكلّ فصل</h4>
+                <p>الصوت. الهوية. المدينة. كلّ دورةٍ ثيميّة تُعيد صياغة المختبر، فيُنتج المسار الواحد أعمالًا طلّابيّة شديدة الاختلاف — كلُّ عبورٍ هو عبوره.</p>
               </div>
             </div>
             <div class="pillar">
               <div class="pillar-num">٣</div>
               <div class="pillar-content">
-                <h4>مرحلةٌ تجريبية ورؤيةٌ قابلة للتوسّع</h4>
-                <p>يبدأ التنفيذ بتجربةٍ أولى (Pilot) داخل الجامعة، قابلة للتطوير والتوسّع لاحقًا عبر مجالات متعدّدة: الهوية المحلية، الثقافة اليومية، الفنون المعاصرة.</p>
+                <h4>المخرَج</h4>
+                <p>يخرج الطالب من المختبر لا بملاحظات، بل بعملٍ إبداعيٍّ في تخصُّصه — فيلم، عمل موسيقيّ، تصميم، مشروع ثقافي — مرتكزًا على ما عاشه داخل التجربة.</p>
               </div>
             </div>
           </div>
 
           <div class="achievement">
-            <span class="achievement-label">الهدف</span>
-            أن تكون الجامعة <strong>منصّةً رائدة</strong> في تقديم نموذجٍ جديد
-            للتجارب الثقافية، يجمع التعليم بالممارسة، ويصنع أثرًا حقيقيًا في
-            الطلّاب والجمهور معًا.
+            <span class="achievement-label">دوري في المشروع</span>
+            <strong>مصمّم تجارب ثقافية</strong> وشريك استراتيجي. أقود الفكرة
+            وأُشرف على تنفيذها — من المفهوم حتى اللحظة التي يعيشها الطالب
+            داخل المختبر.
           </div>
         </div>
 
@@ -2063,36 +2057,36 @@
               <div class="lab-stage">
                 <div class="lab-stage-num">١</div>
                 <div class="lab-stage-content">
-                  <h5>الدخول</h5>
-                  <span>عتبةٌ غير تقليدية</span>
+                  <h5>الثيمة</h5>
+                  <span>الصوت · الهوية · المدينة</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">٢</div>
                 <div class="lab-stage-content">
-                  <h5>المشاهدة</h5>
-                  <span>النظر، قبل أن يُطلب منك أن تنظر</span>
+                  <h5>الدخول</h5>
+                  <span>الطالب يبدأ الدورة</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">٣</div>
                 <div class="lab-stage-content">
-                  <h5>التفاعل</h5>
-                  <span>صوت · سرد · حسّ</span>
+                  <h5>الاكتشاف</h5>
+                  <span>مواجهة الثيمة عبر التجربة</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">٤</div>
                 <div class="lab-stage-content">
-                  <h5>المواجهة</h5>
-                  <span>لحظة التعرّف</span>
+                  <h5>التفاعل</h5>
+                  <span>عملٌ متعدّد التخصّصات في الزمن الحيّ</span>
                 </div>
               </div>
               <div class="lab-stage">
                 <div class="lab-stage-num">٥</div>
                 <div class="lab-stage-content">
-                  <h5>التحوُّل</h5>
-                  <span>تحوُّلٌ داخليٌّ يُحمَل إلى البيت</span>
+                  <h5>العمل الإبداعي</h5>
+                  <span>يخرج الطالب بعملٍ في تخصُّصه</span>
                 </div>
               </div>
             </div>
@@ -2102,7 +2096,7 @@
 
       <!-- PROJECT 3 -->
       <article class="project">
-        <div class="project-marker">№ ٠٣</div>
+        <div class="project-marker">٠٣</div>
         <div class="project-info">
           <div class="project-tags">
             <span class="project-tag">الاستدامة الثقافية</span>
